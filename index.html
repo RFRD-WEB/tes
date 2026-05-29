@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- RESPONSIVE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Undangan Online</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #fce3ec, #ffffff);
+      overflow-x:hidden;
+      color:#333;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px;
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200')
+      center/cover;
+    }
+
+    .hero-content{
+      width:100%;
+      max-width:700px;
+      color:white;
+    }
+
+    .hero p{
+      font-size:clamp(16px, 3vw, 24px);
+      margin-bottom:10px;
+    }
+
+    .hero h1{
+      font-size:clamp(40px, 7vw, 80px);
+      line-height:1.2;
+      margin-bottom:15px;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:20px;
+      padding:14px 32px;
+      background:#ff4f81;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      background:#e63f70;
+    }
+
+    section{
+      width:100%;
+      padding:70px 20px;
+      text-align:center;
+    }
+
+    h2{
+      color:#ff4f81;
+      margin-bottom:25px;
+      font-size:clamp(28px, 5vw, 42px);
+    }
+
+    .card{
+      width:100%;
+      max-width:750px;
+      margin:auto;
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      box-shadow:0 5px 25px rgba(0,0,0,0.08);
+    }
+
+    .card h3{
+      font-size:28px;
+      margin-bottom:10px;
+      color:#222;
+    }
+
+    .card p{
+      line-height:1.8;
+    }
+
+    .countdown{
+      width:100%;
+      max-width:650px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:15px;
+    }
+
+    .box{
+      background:#ff4f81;
+      color:white;
+      padding:25px 15px;
+      border-radius:18px;
+    }
+
+    .box h3{
+      font-size:40px;
+    }
+
+    iframe{
+      width:100%;
+      height:320px;
+      border:none;
+      border-radius:20px;
+      margin-top:25px;
+    }
+
+    footer{
+      width:100%;
+      background:#ff4f81;
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+      margin-top:30px;
+    }
+
+    /* TABLET */
+    @media(max-width:768px){
+
+      section{
+        padding:60px 18px;
+      }
+
+      .card{
+        padding:28px;
+      }
+
+      iframe{
+        height:260px;
+      }
+
+    }
+
+    /* HP */
+    @media(max-width:480px){
+
+      .hero{
+        padding:30px 15px;
+      }
+
+      section{
+        padding:50px 15px;
+      }
+
+      .card{
+        padding:22px;
+        border-radius:18px;
+      }
+
+      .countdown{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      iframe{
+        height:220px;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+
+      <p>Undangan Pernikahan</p>
+
+      <h1>
+        Dodhy Wahyudi <br>
+        & <br>
+        Sri Hidayanti S.Pd.I
+      </h1>
+
+      <p>Minggu, 20 Desember 2026</p>
+
+      <a href="#acara" class="btn">
+        Buka Undangan
+      </a>
+
+    </div>
+  </div>
+
+  <!-- MEMPELAI -->
+  <section>
+
+    <h2>Mempelai</h2>
+
+    <div class="card">
+
+      <h3>Dodhy Wahyudi</h3>
+
+      <p>
+        Putra dari Bapak Ahmad
+        & Ibu Siti
+      </p>
+
+      <br><br>
+
+      <h3>Sri Hidayanti S.Pd.I</h3>
+
+      <p>
+        Putri dari Bapak Hendra
+        & Ibu Rina
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section>
+
+    <h2>Menuju Hari Bahagia</h2>
+
+    <div class="countdown">
+
+      <div class="box">
+        <h3 id="days">0</h3>
+        <p>Hari</p>
+      </div>
+
+      <div class="box">
+        <h3 id="hours">0</h3>
+        <p>Jam</p>
+      </div>
+
+      <div class="box">
+        <h3 id="minutes">0</h3>
+        <p>Menit</p>
+      </div>
+
+      <div class="box">
+        <h3 id="seconds">0</h3>
+        <p>Detik</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACARA -->
+  <section id="acara">
+
+    <h2>Detail Acara</h2>
+
+    <div class="card">
+
+      <p><b>Akad Nikah</b></p>
+      <p>Minggu, 20 Desember 2026</p>
+      <p>09:00 WITA</p>
+
+      <br>
+
+      <p><b>Resepsi</b></p>
+      <p>11:00 WITA - Selesai</p>
+
+      <br>
+
+      <p>
+        Gedung Serbaguna Lombok Timur
+      </p>
+
+      <iframe
+      src="https://maps.google.com/maps?q=lombok&t=&z=13&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- UCAPAN -->
+  <section>
+
+    <h2>Ucapan & Doa</h2>
+
+    <div class="card">
+
+      <p>
+        “Semoga menjadi keluarga yang sakinah,
+        mawaddah, warahmah.”
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    Terima kasih atas doa dan kehadirannya
+
+  </footer>
+
+  <script>
+
+    const targetDate =
+    new Date("Dec 20, 2026 09:00:00").getTime();
+
+    const countdown = setInterval(function(){
+
+      const now = new Date().getTime();
+
+      const distance = targetDate - now;
+
+      const days = Math.floor(
+      distance / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24))
+      / (1000 * 60 * 60));
+
+      const minutes = Math.floor(
+      (distance % (1000 * 60 * 60))
+      / (1000 * 60));
+
+      const seconds = Math.floor(
+      (distance % (1000 * 60))
+      / 1000);
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+      if(distance < 0){
+
+        clearInterval(countdown);
+
+        document.querySelector(".countdown").innerHTML =
+        "<h2>Acara Sedang Berlangsung</h2>";
+
+      }
+
+    },1000);
+
+  </script>
+
+</body>
+</html>
+```
